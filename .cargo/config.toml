@@ -1,0 +1,6 @@
+[target.x86_64-pc-windows-gnu]
+linker = "x86_64-w64-mingw32-gcc"
+
+[env]
+# Ready-made by scripts/compile-shaders.ps1, as only Windows can compile them.
+GPUI_SHADERS_DIR = { value = "app/shaders", relative = true }

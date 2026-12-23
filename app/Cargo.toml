@@ -1,0 +1,26 @@
+[package]
+name = "les-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Settings window for lesd"
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+gpui-kit = { version = "1.1", default-features = false, features = ["gpui-pre", "component", "assets"] }
+# Only to compile shaders at startup, which needs no Metal toolchain.
+gpui_platform = { version = "0.3", features = ["font-kit", "runtime_shaders"] }
+les = { package = "logitech-easy-switch", path = ".." }
+toml_edit = "0.25"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging"] }
+
+[build-dependencies]
+embed-resource.workspace = true
